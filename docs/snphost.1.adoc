@@ -134,7 +134,7 @@ COMMANDS
         -h, --help      Show a help message.
 
 *snphost show*::
-        usage: snphost show [guests, identifier, tcb, vcek-url, version ]
+        usage: snphost show [guests, identifier, tcb, vcek-url, version, processor ]
 
         This command describes the state of the SEV-SNP platform. There are
         several platform details to describe:
@@ -144,6 +144,11 @@ COMMANDS
         TCB version:            snphost show tcb
         VCEK URL:               snphost show vcek-url
         Firmware version:       snphost show version
+        Host processor:         snphost show processor
+
+        The processor command prints the processor brand string, the detected
+        generation, and the CPUID family, model, stepping and PkgType. It only reads CPUID, so
+        it works on hosts without a SEV device.
 
  options:
     -h, --help          Show a help message

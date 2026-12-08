@@ -4,6 +4,7 @@ use super::*;
 
 use cert::{fetch::hashsticks::vlek_hashsticks_url, fetch::vek::vek_url, Endorsement};
 use clap::Args;
+use processor::ProcessorId;
 
 #[derive(Subcommand)]
 pub enum Show {
@@ -27,6 +28,9 @@ pub enum Show {
 
     /// Show the platform's firmware version
     Version,
+
+    /// Show the host processor generation, family, model, stepping and PkgType
+    Processor,
 }
 
 #[derive(Args)]
@@ -37,6 +41,12 @@ pub struct TcbArgs {
 }
 
 pub fn cmd(show: Show) -> Result<()> {
+    // This only reads CPUID, so it works on hosts without a SEV device.
+    if matches!(show, Show::Processor) {
+        println!("{}", ProcessorId::identify());
+        return Ok(());
+    }
+
     let status = snp_platform_status()?;
 
     match show {
@@ -72,6 +82,8 @@ pub fn cmd(show: Show) -> Result<()> {
         Show::VlekUrl => println!("{}", vek_url(Endorsement::Vlek)?),
         Show::HashsticksURL => println!("{}", vlek_hashsticks_url()?),
         Show::Version => println!("{}.{}", status.version.0, status.version.1),
+        // Handled above, before the platform status is read.
+        Show::Processor => {}
     }
 
     Ok(())
