@@ -110,11 +110,11 @@ COMMANDS
 
                    For example, if the user would like MASK KEY to be enabled and CHIP ID disabled, 
                    then the they would pass in a 2.
-	FMC: Desired reported FMC firmware version (Turin and Venice only)
+	FMC: Desired reported FMC firmware version (Turin, Sorano and Venice only)
 
         Flags accepted by each generation:
           Milan, Genoa, Bergamo, Siena: --tee, --snp-fw, --mask-chip, --bootloader, --microcode
-          Turin: --tee, --snp-fw, --mask-chip, --bootloader, --microcode, --fmc
+          Turin, Sorano: --tee, --snp-fw, --mask-chip, --bootloader, --microcode, --fmc
           Venice: --tee, --snp-fw, --mask-chip, --fmc
 
         Passing a flag the CPU does not accept fails with an error, for example
