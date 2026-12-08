@@ -247,6 +247,24 @@ Prints the platform's SEV-SNP firmware version`.
 snphost show version
 ```
 
+#### 8. `processor`
+Prints the host processor brand string, detected generation, CPUID family, model and stepping, and PkgType (socket). This only reads CPUID, so it works on hosts without a SEV device. If the processor is not recognized, the generation is shown as `unknown` along with the reason, and the raw values are still printed.
+
+**Usage:**
+```sh
+snphost show processor
+```
+
+**Example output:**
+```
+Processor:  AMD EPYC 9996 256-Core Processor
+Generation: Venice
+Family:     0x1A
+Model:      0x51
+Stepping:   0x0
+PkgType:    0x2
+```
+
 ### 7. `commit`
 This command commits the current firmware and SNP platform config versions to the PSP.
 
