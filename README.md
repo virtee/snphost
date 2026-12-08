@@ -277,14 +277,14 @@ snphost config set [--tee TEE] [--snp-fw SNP-FW] [--mask-chip MASK-CHIP] [--boot
 
 Pass only the fields to change. Omitted fields keep their current reported values.
 
-| Flag           | Milan, Genoa, Bergamo, Siena | Turin | Venice |
-|----------------|:----------------------------:|:-----:|:------:|
-| `--tee`        | ✓                            | ✓     | ✓      |
-| `--snp-fw`     | ✓                            | ✓     | ✓      |
-| `--mask-chip`  | ✓                            | ✓     | ✓      |
-| `--bootloader` | ✓                            | ✓     |        |
-| `--microcode`  | ✓                            | ✓     |        |
-| `--fmc`        |                              | ✓     | ✓      |
+| Flag           | Milan, Genoa, Bergamo, Siena | Turin, Sorano | Venice |
+|----------------|:----------------------------:|:-------------:|:------:|
+| `--tee`        | ✓                            | ✓             | ✓      |
+| `--snp-fw`     | ✓                            | ✓             | ✓      |
+| `--mask-chip`  | ✓                            | ✓             | ✓      |
+| `--bootloader` | ✓                            | ✓             |        |
+| `--microcode`  | ✓                            | ✓             |        |
+| `--fmc`        |                              | ✓             | ✓      |
 
 A blank cell means the flag is rejected for that generation, for example `invalid field bootloader for Venice`.
 
